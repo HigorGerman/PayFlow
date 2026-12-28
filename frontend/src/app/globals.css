@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #fafafa;
+    color: #111111;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #fafafa;
+    color: #111111;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background-color: #fff2ee;
+    color: #e04f26;
+  }
+}
+
+@layer components {
+  .pf-card {
+    @apply bg-surface border border-line rounded-xl;
+  }
+
+  .pf-input {
+    @apply w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-sm text-ink placeholder:text-[#999999] transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/15 disabled:bg-[#F5F5F5] disabled:text-muted;
+  }
+
+  .pf-label {
+    @apply block text-xs font-medium text-muted mb-1.5;
+  }
+
+  .pf-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover focus:outline-none focus:ring-2 focus:ring-accent/25 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .pf-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-[#D0D0D0] hover:bg-[#F7F7F7] focus:outline-none focus:ring-2 focus:ring-accent/15 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .pf-btn-accent-soft {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-accent/25 bg-accent-soft px-4 py-2.5 text-sm font-medium text-accent transition-colors hover:border-accent/40 hover:bg-[#FFE6DE] focus:outline-none focus:ring-2 focus:ring-accent/20 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+}

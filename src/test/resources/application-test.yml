@@ -1,0 +1,37 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:payflow_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+  flyway:
+    enabled: true
+
+  rabbitmq:
+    listener:
+      simple:
+        auto-startup: false
+
+management:
+  health:
+    redis:
+      enabled: false
+
+payflow:
+  ratelimit:
+    enabled: true
+    provider: memory
+    fail-open: false
+    login-max-requests: 10
+    login-window-seconds: 60
+    transfer-max-requests: 50
+    transfer-window-seconds: 60
+  wallet:
+    allow-initial-balance: true
+  outbox:
+    poll-enabled: false
